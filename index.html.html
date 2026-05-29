@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>People Analytics — Teaching Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e14;
+    --surface: #16161f;
+    --surface2: #1e1e2e;
+    --border: #2a2a3d;
+    --accent: #7c6af7;
+    --accent2: #f7a26a;
+    --accent3: #6af7c2;
+    --accent4: #f76a8a;
+    --text: #e8e8f0;
+    --muted: #7070a0;
+    --stata: #1a6fa8;
+    --python: #f5a623;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0e0e14 0%, #1a1030 50%, #0e1a1a 100%);
+    padding: 60px 40px 50px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(124,106,247,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.05;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #e8e8f0 30%, #7c6af7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .badges {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .badge-stata { background: rgba(26,111,168,0.2); color: #6ec6f5; border: 1px solid rgba(26,111,168,0.4); }
+  .badge-py { background: rgba(245,166,35,0.2); color: #f5c86a; border: 1px solid rgba(245,166,35,0.4); }
+  .badge-topic { background: rgba(124,106,247,0.15); color: #a89ff5; border: 1px solid rgba(124,106,247,0.3); }
+
+  /* NAV */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(14,14,20,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    padding: 14px 16px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN */
+  .main { max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* SECTION */
+  .section { display: none; padding-top: 48px; }
+  .section.active { display: block; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    margin-bottom: 6px;
+  }
+  .section-header p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(124,106,247,0.4); }
+
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-desc {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  /* WHEN TO USE */
+  .when-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  @media(max-width:600px){ .when-grid { grid-template-columns: 1fr; } }
+  .when-item {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .when-item .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  /* CODE TABS */
+  .code-block { margin-top: 16px; }
+  .lang-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 0;
+  }
+  .lang-tab {
+    padding: 8px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.5px;
+  }
+  .lang-tab:first-child { border-radius: 8px 0 0 0; }
+  .lang-tab:last-child { border-radius: 0 8px 0 0; border-left: none; }
+  .lang-tab.stata-tab { color: #6ec6f5; }
+  .lang-tab.py-tab { color: #f5c86a; }
+  .lang-tab.active.stata-tab { background: rgba(26,111,168,0.15); border-bottom-color: rgba(26,111,168,0.4); }
+  .lang-tab.active.py-tab { background: rgba(245,166,35,0.1); border-bottom-color: rgba(245,166,35,0.4); }
+
+  .code-panel { display: none; }
+  .code-panel.active { display: block; }
+
+  pre {
+    background: #0a0a10;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 20px;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #c8c8e0;
+  }
+  .kw { color: #c792ea; }
+  .fn { color: #82aaff; }
+  .str { color: #c3e88d; }
+  .cm { color: #546e7a; font-style: italic; }
+  .num { color: #f78c6c; }
+  .var { color: #ffcb6b; }
+
+  /* INTERPRETATION BOX */
+  .interp-box {
+    background: linear-gradient(135deg, rgba(124,106,247,0.08), rgba(106,247,194,0.05));
+    border: 1px solid rgba(124,106,247,0.25);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #b0b0d0;
+  }
+  .interp-box strong { color: var(--accent); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
+
+  /* ASSUMPTION BOX */
+  .assume-box {
+    background: rgba(247,162,106,0.07);
+    border: 1px solid rgba(247,162,106,0.25);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #d4b08a;
+    line-height: 1.6;
+  }
+  .assume-box strong { color: var(--accent2); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
+
+  /* GRID LAYOUTS */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media(max-width:700px){ .two-col { grid-template-columns: 1fr; } }
+
+  /* DECISION TABLE */
+  .decision-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 10px;
+  }
+  .decision-table th {
+    background: var(--surface2);
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid var(--border);
+  }
+  .decision-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .decision-table tr:last-child td { border-bottom: none; }
+  .decision-table tr:hover td { background: rgba(124,106,247,0.04); }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    margin: 2px;
+  }
+  .tag-cat { background: rgba(247,106,138,0.2); color: #f76a8a; }
+  .tag-cont { background: rgba(106,247,194,0.2); color: #6af7c2; }
+  .tag-mix { background: rgba(247,162,106,0.2); color: #f7a26a; }
+  .tag-reg { background: rgba(124,106,247,0.2); color: #a89ff5; }
+
+  /* PILL */
+  .pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .pill-stata { background: rgba(26,111,168,0.2); color: #6ec6f5; }
+  .pill-py { background: rgba(245,166,35,0.15); color: #f5c86a; }
+
+  /* VIZ GRID */
+  .viz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .viz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .viz-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .viz-card-icon { font-size: 28px; margin-bottom: 10px; }
+  .viz-card-name { font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .viz-card-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* FLOWCHART */
+  .flow-wrap { overflow-x: auto; }
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-width: 320px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .flow-node {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 13px;
+    text-align: center;
+    position: relative;
+  }
+  .flow-node.question {
+    background: rgba(124,106,247,0.1);
+    border-color: rgba(124,106,247,0.4);
+    color: #a89ff5;
+    font-weight: 600;
+  }
+  .flow-node.answer {
+    background: rgba(106,247,194,0.08);
+    border-color: rgba(106,247,194,0.3);
+    color: #6af7c2;
+    font-size: 12px;
+  }
+  .flow-arrow {
+    text-align: center;
+    color: var(--muted);
+    font-size: 18px;
+    padding: 4px 0;
+    line-height: 1;
+  }
+  .flow-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .flow-split-label { font-size: 11px; color: var(--muted); text-align: center; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+
+  /* SCROLLTOP */
+  .scroll-hint {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">📊 Teaching Reference v1.0</div>
+  <h1>People Analytics<br>Methods Guide</h1>
+  <p>A comprehensive reference for teaching statistical analysis in HR & organisational research — covering diagnostics, inference, regression, and visualisation in both Stata and Python.</p>
+  <div class="badges">
+    <span class="badge badge-stata">STATA 17+</span>
+    <span class="badge badge-py">Python 3.10+</span>
+    <span class="badge badge-topic">Normality Tests</span>
+    <span class="badge badge-topic">Categorical Tests</span>
+    <span class="badge badge-topic">Continuous Tests</span>
+    <span class="badge badge-topic">Mixed Data</span>
+    <span class="badge badge-topic">Regression</span>
+    <span class="badge badge-topic">Visualisations</span>
+  </div>
+</div>
+
+<nav class="nav-bar">
+  <button class="nav-btn active" onclick="showSection('overview')">🗺 Overview</button>
+  <button class="nav-btn" onclick="showSection('normality')">📐 Normality</button>
+  <button class="nav-btn" onclick="showSection('categorical')">🎯 Categorical</button>
+  <button class="nav-btn" onclick="showSection('continuous')">📈 Continuous</button>
+  <button class="nav-btn" onclick="showSection('mixed')">🔀 Mixed</button>
+  <button class="nav-btn" onclick="showSection('regression')">📉 Regression</button>
+  <button class="nav-btn" onclick="showSection('visualisation')">🎨 Visualisation</button>
+</nav>
+
+<div class="main">
+
+<!-- ══════════════════════════════════════════════ OVERVIEW ══ -->
+<section id="overview" class="section active">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(124,106,247,0.15)">🗺</div>
+    <div>
+      <h2>Test Selection Guide</h2>
+      <p>Start here — use this decision framework to select the right test for any people analytics question.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Quick Decision Framework</div>
+    <p class="card-desc">Match your research question to variable types to find the right statistical approach.</p>
+    <table class="decision-table">
+      <thead>
+        <tr>
+          <th>Question Type</th>
+          <th>Variable Types</th>
+          <th>Recommended Test</th>
+          <th>HR Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Is this variable normally distributed?</td>
+          <td><span class="tag tag-cont">Continuous</span></td>
+          <td>Shapiro-Wilk, Histogram, Q-Q Plot</td>
+          <td>Is salary normally distributed?</td>
+        </tr>
+        <tr>
+          <td>Are two groups proportions equal?</td>
+          <td><span class="tag tag-cat">Categorical</span> vs <span class="tag tag-cat">Categorical</span></td>
+          <td>Chi-Square, Fisher's Exact</td>
+          <td>Does promotion rate differ by gender?</td>
+        </tr>
+        <tr>
+          <td>Are two group means equal?</td>
+          <td><span class="tag tag-cat">Categorical</span> vs <span class="tag tag-cont">Continuous</span></td>
+          <td>t-test (indep.), Mann-Whitney U</td>
+          <td>Do men and women differ in satisfaction?</td>
+        </tr>
+        <tr>
+          <td>Are 3+ group means equal?</td>
+          <td><span class="tag tag-cat">Categorical</span> vs <span class="tag tag-cont">Continuous</span></td>
+          <td>One-way ANOVA, Kruskal-Wallis</td>
+          <td>Does engagement differ across departments?</td>
+        </tr>
+        <tr>
+          <td>Are two continuous variables related?</td>
+          <td><span class="tag tag-cont">Continuous</span> vs <span class="tag tag-cont">Continuous</span></td>
+          <td>Pearson r, Spearman ρ</td>
+          <td>Does tenure correlate with performance?</td>
+        </tr>
+        <tr>
+          <td>Predict a continuous outcome</td>
+          <td><span class="tag tag-mix">Mixed</span> → <span class="tag tag-cont">Continuous</span></td>
+          <td>OLS / Multiple Regression</td>
+          <td>Predict salary from age, tenure, grade</td>
+        </tr>
+        <tr>
+          <td>Predict a binary outcome</td>
+          <td><span class="tag tag-mix">Mixed</span> → <span class="tag tag-cat">Binary</span></td>
+          <td>Logistic Regression</td>
+          <td>Predict voluntary turnover (yes/no)</td>
+        </tr>
+        <tr>
+          <td>Paired before/after comparison</td>
+          <td><span class="tag tag-cont">Continuous</span> × 2</td>
+          <td>Paired t-test, Wilcoxon Signed-Rank</td>
+          <td>Did training improve performance scores?</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">⚖️ Parametric vs Non-Parametric</div>
+      <p class="card-desc">Use parametric tests when normality holds; switch to non-parametric alternatives otherwise.</p>
+      <table class="decision-table">
+        <thead><tr><th>Parametric</th><th>Non-Parametric Alt.</th></tr></thead>
+        <tbody>
+          <tr><td>Independent t-test</td><td>Mann-Whitney U</td></tr>
+          <tr><td>Paired t-test</td><td>Wilcoxon Signed-Rank</td></tr>
+          <tr><td>One-way ANOVA</td><td>Kruskal-Wallis H</td></tr>
+          <tr><td>Pearson r</td><td>Spearman ρ</td></tr>
+          <tr><td>Repeated Measures ANOVA</td><td>Friedman Test</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">📏 Effect Size Reference</div>
+      <p class="card-desc">Always report effect sizes alongside p-values for meaningful interpretation.</p>
+      <table class="decision-table">
+        <thead><tr><th>Statistic</th><th>Small</th><th>Medium</th><th>Large</th></tr></thead>
+        <tbody>
+          <tr><td>Cohen's d</td><td>0.2</td><td>0.5</td><td>0.8</td></tr>
+          <tr><td>Cohen's f</td><td>0.1</td><td>0.25</td><td>0.4</td></tr>
+          <tr><td>r (correlation)</td><td>0.1</td><td>0.3</td><td>0.5</td></tr>
+          <tr><td>η² (eta²)</td><td>0.01</td><td>0.06</td><td>0.14</td></tr>
+          <tr><td>Cramér's V</td><td>0.1</td><td>0.3</td><td>0.5</td></tr>
+          <tr><td>Nagelkerke R²</td><td>0.02</td><td>0.13</td><td>0.26</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ NORMALITY ══ -->
+<section id="normality" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(106,247,194,0.1)">📐</div>
+    <div>
+      <h2>Normality Diagnostics</h2>
+      <p>Histograms, Q-Q plots, and the Shapiro-Wilk test are your core toolkit for assessing distributional assumptions before choosing inferential tests.</p>
+    </div>
+  </div>
+
+  <!-- Histogram -->
+  <div class="card">
+    <div class="card-title">📊 Histogram</div>
+    <p class="card-desc">The first visual check. Look for symmetry, a single peak near the centre, and minimal skew or outliers. In people analytics: salary, age, tenure, engagement scores.</p>
+    <div class="code-block">
+      <div class="lang-tabs">
+        <button class="lang-tab stata-tab active" onclick="switchTab(this,'hist-stata','hist-py')">STATA</button>
+        <button class="lang-tab py-tab" onclick="switchTab(this,'hist-py','hist-stata')">Python</button>
+      </div>
+      <div id="hist-stata" class="code-panel active"><pre><span class="cm">* Basic histogram with normal overlay</span>
+<span class="kw">histogram</span> <span class="var">salary</span>, <span class="fn">normal</span> bin(<span class="num">20</span>) ///
+    title(<span class="str">"Salary Distribution"</span>) ///
+    xtitle(<span class="str">"Annual Salary (£)"</span>) ///
+    ytitle(<span class="str">"Density"</span>) ///
+    color(navy%60) lcolor(white)
+
+<span class="cm">* Overlaid by group</span>
+<span class="kw">twoway</span> (<span class="fn">histogram</span> <span class="var">salary</span> <span class="kw">if</span> <span class="var">gender</span>==<span class="num">0</span>, color(blue%50)) ///
+       (<span class="fn">histogram</span> <span class="var">salary</span> <span class="kw">if</span> <span class="var">gender</span>==<span class="num">1</span>, color(red%50)) ///
+       , legend(label(<span class="num">1</span> <span class="str">"Male"</span>) label(<span class="num">2</span> <span class="str">"Female"</span>)) ///
+         title(<span class="str">"Salary by Gender"</span>)</pre></div>
+      <div id="hist-py" class="code-panel"><pre><span class="kw">import</span> <span class="var">matplotlib.pyplot</span> <span class="kw">as</span> plt
+<span class="kw">import</span> <span class="var">seaborn</span> <span class="kw">as</span> sns
+<span class="kw">import</span> <span class="var">numpy</span> <span class="kw">as</span> np
+<span class="kw">from</span> <span class="var">scipy</span> <span class="kw">import</span> stats
+
+<span class="cm"># Single histogram with KDE and normal curve</span>
+fig, ax = plt.subplots(figsize=(<span class="num">8</span>, <span class="num">5</span>))
+sns.histplot(df[<span class="str">'salary'</span>], kde=<span class="kw">True</span>, bins=<span class="num">25</span>, ax=ax,
+             color=<span class="str">'steelblue'</span>, alpha=<span class="num">0.7</span>)
+
+<span class="cm"># Overlay theoretical normal curve</span>
+mu, sd = df[<span class="str">'salary'</span>].mean(), df[<span class="str">'salary'</span>].std()
+x = np.linspace(mu - <span class="num">4</span>*sd, mu + <span class="num">4</span>*sd, <span class="num">300</span>)
+ax.plot(x, stats.norm.pdf(x, mu, sd) * <span class="kw">len</span>(df[<span class="str">'salary'</span>]) * (x[<span class="num">1</span>]-x[<span class="num">0</span>]),
+        <span class="str">'r-'</span>, lw=<span class="num">2</span>, label=<span class="str">'Normal Curve'</span>)
+
+ax.set_title(<span class="str">'Salary Distribution'</span>)
+ax.set_xlabel(<span class="str">'Annual Salary (£)'</span>)
+ax.legend()
+plt.tight_layout()
+
+<span class="cm"># Grouped histograms with facets</span>
+g = sns.FacetGrid(df, col=<span class="str">'department'</span>, col_wrap=<span class="num">3</span>, height=<span class="num">3</span>)
+g.map(sns.histplot, <span class="str">'salary'</span>, kde=<span class="kw">True</span>, bins=<span class="num">15</span>)
+g.set_titles(col_template=<span class="str">'{col_name}'</span>)
+plt.show()</pre></div>
+    </div>
+    <div class="interp-box">
+      <strong>How to interpret</strong>
+      A normal histogram looks roughly bell-shaped and symmetrical. Positive skew (long right tail) → consider log-transforming salary. Bimodal distribution → check if two subgroups are mixed. Very peaked (leptokurtic) → outliers likely present.
+    </div>
+  </div>
+
+  <!-- QQ Plot -->
+  <div class="card">
+    <div class="card-title">📈 Q-Q Plot (Quantile-Quantile)</div>
+    <p class="card-desc">Plots sample quantiles against theoretical normal quantiles. Points should follow the diagonal reference line if the data is normal.</p>
+    <div class="code-block">
+      <div class="lang-tabs">
+        <button class="lang-tab stata-tab active" onclick="switchTab(this,'qq-stata','qq-py')">STATA</button>
+        <button class="lang-tab py-tab" onclick="switchTab(this,'qq-py','qq-stata')">Python</button>
+      </div>
+      <div id="qq-stata" class="code-panel active"><pre><span class="cm">* Q-Q plot in Stata</span>
+<span class="kw">qnorm</span> <span class="var">salary</span>, title(<span class="str">"Q-Q Plot: Salary"</span>) ///
+    mcolor(navy) msize(small)
+
+<span class="cm">* For multiple variables at once</span>
+<span class="kw">foreach</span> var <span class="kw">in</span> salary age tenure engagement_score {
+    <span class="kw">qnorm</span> `<span class="var">var</span>', title(<span class="str">"Q-Q: `var'"</span>) saving(`<span class="var">var</span>'_qq, replace)
+}</pre></div>
+      <div id="qq-py" class="code-panel"><pre><span class="kw">import</span> <span class="var">scipy.stats</span> <span class="kw">as</span> stats
+<span class="kw">import</span> <span class="var">matplotlib.pyplot</span> <span class="kw">as</span> plt
+<span class="kw">import</span> <span class="var">statsmodels.api</span> <span class="kw">as</span> sm
+
+<span class="cm"># Single Q-Q plot</span>
+fig, ax = plt.subplots(figsize=(<span class="num">5</span>, <span class="num">5</span>))
+sm.qqplot(df[<span class="str">'salary'</span>], line=<span class="str">'s'</span>, ax=ax, alpha=<span class="num">0.6</span>,
+          marker=<span class="str">'o'</span>, markersize=<span class="num">4</span>)
+ax.set_title(<span class="str">'Q-Q Plot: Salary'</span>)
+plt.tight_layout()
+
+<span class="cm"># Panel Q-Q for multiple variables</span>
+vars_to_check = [<span class="str">'salary'</span>, <span class="str">'age'</span>, <span class="str">'tenure'</span>, <span class="str">'engagement'</span>]
+fig, axes = plt.subplots(<span class="num">1</span>, <span class="kw">len</span>(vars_to_check), figsize=(<span class="num">14</span>, <span class="num">4</span>))
+<span class="kw">for</span> ax, var <span class="kw">in</span> zip(axes, vars_to_check):
+    sm.qqplot(df[var].dropna(), line=<span class="str">'s'</span>, ax=ax, alpha=<span class="num">0.5</span>)
+    ax.set_title(f<span class="str">'Q-Q: {var}'</span>)
+plt.tight_layout()
+plt.show()</pre></div>
+    </div>
+    <div class="interp-box">
+      <strong>How to interpret</strong>
+      Points on the diagonal line = normal. S-curve shape → distribution has heavier tails (leptokurtic). Concave/convex curve → skewness present. Outliers appear as isolated points at the extremes.
+    </div>
+  </div>
+
+  <!-- Shapiro-Wilk -->
+  <div class="card">
+    <div class="card-title">🔬 Shapiro-Wilk Test</div>
+    <p class="card-desc">The most powerful formal test for normality. Recommended for n &lt; 2000. For larger samples, rely on visual methods — Shapiro-Wilk will almost always reject H₀ due to power.</p>
+    <div class="code-block">
+      <div class="lang-tabs">
+        <button class="lang-tab stata-tab active" onclick="switchTab(this,'sw-stata','sw-py')">STATA</button>
+        <button class="lang-tab py-tab" onclick="switchTab(this,'sw-py','sw-stata')">Python</button>
+      </div>
+      <div id="sw-stata" class="code-panel active"><pre><span class="cm">* Shapiro-Wilk test</span>
+<span class="kw">swilk</span> <span class="var">salary</span>
+
+<span class="cm">* Test multiple variables</span>
+<span class="kw">swilk</span> <span class="var">salary age tenure engagement_score performance_rating</span>
+
+<span class="cm">* Test within groups</span>
+<span class="kw">bysort</span> <span class="var">department</span>: <span class="kw">swilk</span> <span class="var">salary</span>
+
+<span class="cm">* Also available: Shapiro-Francia (better for large n)</span>
+<span class="kw">sfrancia</span> <span class="var">salary</span></pre></div>
+      <div id="sw-py" class="code-panel"><pre><span class="kw">from</span> <span class="var">scipy.stats</span> <span class="kw">import</span> shapiro, normaltest
+<span class="kw">import</span> <span class="var">pandas</span> <span class="kw">as</span> pd
+
+<span class="cm"># Single variable test</span>
+stat, p = shapiro(df[<span class="str">'salary'</span>].dropna())
+<span class="kw">print</span>(f<span class="str">"W = {stat:.4f}, p = {p:.4f}"</span>)
+<span class="kw">print</span>(<span class="str">"Normal"</span> <span class="kw">if</span> p > <span class="num">0.05</span> <span class="kw">else</span> <span class="str">"Not normal"</span>)
+
+<span class="cm"># Test multiple variables, build results table</span>
+results = []
+<span class="kw">for</span> col <span class="kw">in</span> [<span class="str">'salary'</span>, <span class="str">'age'</span>, <span class="str">'tenure'</span>, <span class="str">'engagement'</span>]:
+    w, p = shapiro(df[col].dropna())
+    results.append({<span class="str">'variable'</span>: col, <span class="str">'W'</span>: <span class="kw">round</span>(w, <span class="num">4</span>),
+                    <span class="str">'p_value'</span>: <span class="kw">round</span>(p, <span class="num">4</span>),
+                    <span class="str">'normal'</span>: p > <span class="num">0.05</span>})
+
+pd.DataFrame(results)</pre></div>
+    </div>
+    <div class="interp-box">
+      <strong>How to interpret</strong>
+      H₀: data is normally distributed. p &gt; 0.05 → fail to reject H₀ → consistent with normality. p ≤ 0.05 → reject H₀ → evidence of non-normality. W closer to 1.0 = more normal. Important caveat: for large HR datasets (n &gt; 500), the test is hypersensitive — combine with visual inspection.
+    </div>
+    <div class="assume-box">
+      <strong>Teaching Tip</strong>
+      Show students the "paradox of large n": with 5000 employees, even trivial deviations from normality will give p &lt; 0.001. Teach them to look at effect size (skewness, kurtosis) alongside the p-value.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ CATEGORICAL ══ -->
+<section id="categorical" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(247,106,138,0.1)">🎯</div>
+    <div>
+      <h2>Tests for Categorical Variables</h2>
+      <p>Association between two or more categorical variables — e.g. gender × promotion, department × turnover, grade × training attended.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">χ² Chi-Square Test of Independence</div>
+    <p class="card-desc">Tests whether two categorical variables are statistically independent. The most common test in people analytics for comparing proportions across groups.</p>
+    <div class="code-block">
+      <div class="lang-tabs">
+        <button class="lang-tab stata-tab active" onclick="switchTab(this,'chi-stata','chi-py')">STATA</button>
+        <button class="lang-tab py-tab" onclick="switchTab(this,'chi-py','chi-stata')">Python</button>
+      </div>
+      <div id="chi-stata" class="code-panel active"><pre><span class="cm">* Cross-tabulation with chi-square</span>
+<span class="kw">tabulate</span> <span class="var">gender promoted</span>, <span class="fn">chi2 row col expected</span>
+
+<span class="cm">* With Cramér's V effect size</span>
+<span class="kw">tabulate</span> <span class="var">gender promoted</span>, <span class="fn">chi2 V</span>
+
+<span class="cm">* Fisher's Exact (use when expected cell counts < 5)</span>
+<span class="kw">tabulate</span> <span class="var">gender promoted</span>, <span class="fn">exact</span>
+
+<span class="cm">* 3-way tabulation</span>
+<span class="kw">tabulate</span> <span class="var">department turnover</span>, <span class="fn">chi2 V</span></pre></div>
+      <div id="chi-py" class="code-panel"><pre><span class="kw">from</span> <span class="var">scipy.stats</span> <span class="kw">import</span> chi2_contingency, fisher_exact
+<span class="kw">import</span> <span class="var">numpy</span> <span class="kw">as</span> np
+
+<span class="cm"># Build contingency table</span>
+ct = pd.crosstab(df[<span class="str">'gender'</span>], df[<span class="str">'promoted'</span>])
+<span class="kw">print</span>(ct)
+
+<span class="cm"># Chi-square test</span>
+chi2, p, dof, expected = chi2_contingency(ct)
+<span class="kw">print</span>(f<span class="str">"χ²({dof}) = {chi2:.3f}, p = {p:.4f}"</span>)
+
+<span class="cm"># Cramér's V effect size</span>
+n = ct.values.sum()
+v = np.sqrt(chi2 / (n * (<span class="kw">min</span>(ct.shape) - <span class="num">1</span>)))
+<span class="kw">print</span>(f<span class="str">"Cramér's V = {v:.3f}"</span>)
+
+<span class="cm"># Fisher's exact test (2×2 only, small samples)</span>
+odds_ratio, p_fisher = fisher_exact(ct)
+<span class="kw">print</span>(f<span class="str">"Fisher's exact p = {p_fisher:.4f}"</span>)
+
+<span class="cm"># Visualise: heatmap of proportions</span>
+ct_pct = pd.crosstab(df[<span class="str">'gender'</span>], df[<span class="str">'promoted'</span>], normalize=<span class="str">'index'</span>)
+sns.heatmap(ct_pct, annot=<span class="kw">True</span>, fmt=<span class="str">'.1%'</span>, cmap=<span class="str">'Blues'</span>)</pre></div>
+    </div>
+    <div class="interp-box">
+      <strong>How to interpret</strong>
+      H₀: the two variables are independent (no association). p ≤ 0.05 → significant association exists. Report χ²(df) = X.XX, p = .XXX, V = .XX. Cramér's V: 0.1 = weak, 0.3 = moderate, 0.5+ = strong association.
+    </div>
+    <div class="assume-box">
+      <strong>Assumptions</strong>
+      Expected cell frequencies ≥ 5 in at least 80% of cells. No expected frequency = 0. If violated, use Fisher's Exact Test (for 2×2) or collapse categories.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 McNemar's Test (Paired Categorical)</div>
+    <p class="card-desc">For paired / matched categorical data — e.g. did employees change their response before and after an intervention?</p>
+    <div class="code-block">
+      <div class="lang-tabs">
+        <button class="lang-tab stata-tab active" onclick="switchTab(this,'mc-stata','mc-py')">STATA</button>
+        <button class="lang-tab py-tab" onclick="switchTab(this,'mc-py','mc-stata')">Python</button>
+      </div>
+      <div id="mc-stata" class="code-panel active"><pre><span class="cm">* McNemar's test (pre/post binary outcome)</span>
+<span class="kw">mcc</span> <span class="var">engaged_post engaged_pre</span>
+
+<span class="cm">* Alternative using tabulate</span>
+<span class="kw">tabulate</span> <span class="var">engaged_pre engaged_post</span>, <span class="fn">exact</span></pre></div>
+      <div id="mc-py" class="code-panel"><pre><span class="kw">from</span> <span class="var">statsmodels.stats.contingency_tables</span> <span class="kw">import</span> mcnemar
+
+<span class="cm"># Build 2x2 table of paired responses</span>
+ct = pd.crosstab(df[<span class="str">'engaged_pre'</span>], df[<span class="str">'engaged_post'</span>])
+
+result = mcnemar(ct, exact=<span class="kw">True</span>)
+<span class="kw">print</span>(f<span class="str">"statistic = {result.statistic:.3f}, p = {result.pvalue:.4f}"</span>)</pre></div>
+    </div>
+    <div class="interp-box">
+      <strong>How to interpret</strong>
+      Tests whether the marginal frequencies have changed. p ≤ 0.05 → significant shift in proportions from pre to post. Useful for: before/after survey data, policy impact studies.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ CONTINUOUS ══ -->
+<section id="continuous" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(106,247,194,0.1)">📈</div>
+    <div>
+      <h2>Tests for Continuous Variables</h2>
+      <p>Tests of association and mean differences for numeric outcomes — salary, performance scores, tenure, engagement ratings.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔗 Pearson & Spearman Correlation</div>
+    <p class="card-desc">Measures the strength and direction of association between two continuous variables. Pearson assumes linearity and normality; Spearman is rank-based and robust to outliers.</p>
+    <div class="code-block">
+      <div class="lang-tabs">
+        <button class="lang-tab stata-tab active" onclick="switchTab(this,'corr-stata','corr-py')">STATA</button>
+        <button class="lang-tab py-tab" onclick="switchTab(this,'corr-py','corr-stata')">Python</button>
+      </div>
+      <div id="corr-stata" class="code-panel active"><pre><span class="cm">* Pearson correlation matrix</span>
+<span class="kw">correlate</span> <span class="var">salary tenure performance engagement</span>
+
+<span class="cm">* With significance stars (use pwcorr)</span>
+<span class="kw">pwcorr</span> <span class="var">salary tenure performance engagement</span>, sig star(<span class="num">.05</span>)
+
+<span class="cm">* Spearman rank correlation</span>
+<span class="kw">spearman</span> <span class="var">salary tenure</span>
+
+<span class="cm">* Spearman matrix</span>
+<span class="kw">spearman</span> <span class="var">salary tenure performance engagement</span>, stats(rho p)</span></pre></div>
+      <div id="corr-py" class="code-panel"><pre><span class="kw">from</span> <span class="var">scipy.stats</span> <span class="kw">import</span> pearsonr, spearmanr
+<span class="kw">import</span> <span class="var">seaborn</span> <span class="kw">as</span> sns
+
+<span class="cm"># Single pair</span>
+r, p = pearsonr(df[<span class="str">'salary'</span>], df[<span class="str">'tenure'</span>])
+<span class="kw">print</span>(f<span class="str">"r = {r:.3f}, p = {p:.4f}"</span>)
+
+rho, p = spearmanr(df[<span class="str">'salary'</span>], df[<span class="str">'tenure'</span>])
+<span class="kw">print</span>(f<span class="str">"ρ = {rho:.3f}, p = {p:.4f}"</span>)
+
+<span class="cm"># Correlation matrix heatmap</span>
+cols = [<span class="str">'salary'</span>, <span class="str">'tenure'</span>, <span class="str">'performance'</span>, <span class="str">'engagement'</span>]
+corr_matrix = df[cols].corr()
+
+fig, ax = plt.subplots(figsize=(<span class="num">7</span>, <span class="num">6</span>))
+mask = np.triu(np.ones_like(corr_matrix, dtype=bool))
+sns.heatmap(corr_matrix, mask=mask, annot=<span class="kw">True</span>, fmt=<span class="str">'.2f'</span>,
+            cmap=<span class="str">'RdBu_r'</span>, center=<span class="num">0</span>, vmin=-<span class="num">1</span>, vmax=<span class="num">1</span>, ax=ax)
+ax.set_title(<span class="str">'Correlation Matrix'</span>)
+plt.tight_layout()</pre></div>
+    </div>
+    <div class="interp-box">
+      <strong>How to interpret</strong>
+      r / ρ ranges from −1 to +1. |r| &lt; 0.1 = negligible, 0.1–0.3 = weak, 0.3–0.5 = moderate, &gt;0.5 = strong. Sign indicates direction. Always check the scatterplot — correlation misses non-linear relationships (Anscombe's Quartet lesson!).
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">⚖️ Independent t-Test</div>
+      <p class="card-desc">Compare means of two independent groups. Classic HR use: salary gap analysis, satisfaction by gender.</p>
+      <div class="code-block">
+        <div class="lang-tabs">
+          <button class="lang-tab stata-tab active" onclick="switchTab(this,'tind-stata','tind-py')">STATA</button>
+          <button class="lang-tab py-tab" onclick="switchTab(this,'tind-py','tind-stata')">Python</button>
+        </div>
+        <div id="tind-stata" class="code-panel active"><pre><span class="cm">* t-test by group</span>
+<span class="kw">ttest</span> <span class="var">salary</span>, <span class="kw">by</span>(<span class="var">gender</span>)
+
+<span class="cm">* Welch's t (unequal variance)</span>
+<span class="kw">ttest</span> <span class="var">salary</span>, <span class="kw">by</span>(<span class="var">gender</span>) unequal
+
+<span class="cm">* Non-parametric alternative</span>
+<span class="kw">ranksum</span> <span class="var">salary</span>, <span class="kw">by</span>(<span class="var">gender</span>)</pre></div>
+        <div id="tind-py" class="code-panel"><pre><span class="kw">from</span> <span class="var">scipy.stats</span> <span class="kw">import</span> ttest_ind, mannwhitneyu
+
+m = df[df.gender==<span class="str">'Male'</span>][<span class="str">'salary'</span>]
+f = df[df.gender==<span class="str">'Female'</span>][<span class="str">'salary'</span>]
+
+<span class="cm"># Welch's t (default in scipy)</span>
+t, p = ttest_ind(m, f, equal_var=<span class="kw">False</span>)
+<span class="kw">print</span>(f<span class="str">"t = {t:.3f}, p = {p:.4f}"</span>)
+
+<span class="cm"># Cohen's d effect size</span>
+d = (m.mean()-f.mean())/np.sqrt(
+    (m.std()**<span class="num">2</span> + f.std()**<span class="num">2</span>)/<span class="num">2</span>)
+<span class="kw">print</span>(f<span class="str">"Cohen's d = {d:.3f}"</span>)
+
+<span class="cm"># Mann-Whitney U (non-parametric)</span>
+u, p = mannwhitneyu(m, f)
+<span class="kw">print</span>(f<span class="str">"U = {u:.0f}, p = {p:.4f}"</span>)</pre></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔄 Paired t-Test</div>
+      <p class="card-desc">Before/after measurements on the same individuals — training impact, pulse survey changes.</p>
+      <div class="code-block">
+        <div class="lang-tabs">
+          <button class="lang-tab stata-tab active" onclick="switchTab(this,'tpair-stata','tpair-py')">STATA</button>
+          <button class="lang-tab py-tab" onclick="switchTab(this,'tpair-py','tpair-stata')">Python</button>
+        </div>
+        <div id="tpair-stata" class="code-panel active"><pre><span class="cm">* Paired t-test</span>
+<span class="kw">ttest</span> <span class="var">performance_post</span> == <span class="var">performance_pre</span>
+
+<span class="cm">* Wilcoxon signed-rank (non-parametric)</span>
+<span class="kw">signrank</span> <span class="var">performance_post</span> = <span class="var">performance_pre</span></pre></div>
+        <div id="tpair-py" class="code-panel"><pre><span class="kw">from</span> <span class="var">scipy.stats</span> <span class="kw">import</span> ttest_rel, wilcoxon
+
+t, p = ttest_rel(df[<span class="str">'perf_post'</span>], df[<span class="str">'perf_pre'</span>])
+<span class="kw">print</span>(f<span class="str">"t = {t:.3f}, p = {p:.4f}"</span>)
+
+<span class="cm"># Wilcoxon signed-rank</span>
+w, p = wilcoxon(df[<span class="str">'perf_post'</span>]-df[<span class="str">'perf_pre'</span>])
+<span class="kw">print</span>(f<span class="str">"W = {w:.0f}, p = {p:.4f}"</span>)</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 One-Way ANOVA & Kruskal-Wallis</div>
+    <p class="card-desc">Compare means across 3+ groups. HR examples: engagement by department, salary by grade band, performance by team.</p>
+    <div class="code-block">
+      <div class="lang-tabs">
+        <button class="lang-tab stata-tab active" onclick="switchTab(this,'anova-stata','anova-py')">STATA</button>
+        <button class="lang-tab py-tab" onclick="switchTab(this,'anova-py','anova-stata')">Python</button>
+      </div>
+      <div id="anova-stata" class="code-panel active"><pre><span class="cm">* One-way ANOVA</span>
+<span class="kw">oneway</span> <span class="var">engagement department</span>, tabulate
+
+<span class="cm">* With Bonferroni post-hoc comparison</span>
+<span class="kw">oneway</span> <span class="var">engagement department</span>, bonferroni
+
+<span class="cm">* Scheffe and Tukey HSD alternatives</span>
+<span class="kw">oneway</span> <span class="var">engagement department</span>, scheffe
+<span class="kw">oneway</span> <span class="var">engagement department</span>, tukey
+
+<span class="cm">* Kruskal-Wallis (non-parametric)</span>
+<span class="kw">kwallis</span> <span class="var">engagement</span>, <span class="kw">by</span>(<span class="var">department</span>)</pre></div>
+      <div id="anova-py" class="code-panel"><pre><span class="kw">from</span> <span class="var">scipy.stats</span> <span class="kw">import</span> f_oneway, kruskal
+<span class="kw">from</span> <span class="var">statsmodels.stats.multicomp</span> <span class="kw">import</span> pairwise_tukeyhsd
+<span class="kw">import</span> <span class="var">statsmodels.api</span> <span class="kw">as</span> sm
+<span class="kw">from</span> <span class="var">statsmodels.formula.api</span> <span class="kw">import</span> ols
+
+<span class="cm"># One-way ANOVA</span>
+groups = [g[<span class="str">'engagement'</span>].dropna() 
+          <span class="kw">for</span> _, g <span class="kw">in</span> df.groupby(<span class="str">'department'</span>)]
+f, p = f_oneway(*groups)
+<span class="kw">print</span>(f<span class="str">"F = {f:.3f}, p = {p:.4f}"</span>)
+
+<span class="cm"># Eta-squared effect size</span>
+model = ols(<span class="str">'engagement ~ C(department)'</span>, df).fit()
+aov = sm.stats.anova_lm(model, typ=<span class="num">1</span>)
+eta_sq = aov[<span class="str">'sum_sq'</span>][<span class="num">0</span>] / aov[<span class="str">'sum_sq'</span>].sum()
+<span class="kw">print</span>(f<span class="str">"η² = {eta_sq:.3f}"</span>)
+
+<span class="cm"># Tukey HSD post-hoc</span>
+tukey = pairwise_tukeyhsd(df[<span class="str">'engagement'</span>], df[<span class="str">'department'</span>])
+<span class="kw">print</span>(tukey)
+
+<span class="cm"># Kruskal-Wallis (non-parametric)</span>
+h, p = kruskal(*groups)
+<span class="kw">print</span>(f<span class="str">"H = {h:.3f}, p = {p:.4f}"</span>)</pre></div>
+    </div>
+    <div class="interp-box">
+      <strong>How to interpret</strong>
+      ANOVA F-test: H₀ = all group means are equal. p ≤ 0.05 → at least one group differs. Must run post-hoc tests (Tukey HSD recommended) to find which pairs differ. Report F(df_between, df_within) = X.XX, p = .XXX, η² = .XX.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ MIXED ══ -->
+<section id="mixed" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(247,162,106,0.1)">🔀</div>
+    <div>
+      <h2>Tests for Mixed Variable Types</h2>
+      <p>Combining categorical predictors and continuous outcomes — two-way ANOVA, ANCOVA, and point-biserial correlation.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧮 Two-Way ANOVA (Factorial)</div>
+    <p class="card-desc">Tests the effect of two categorical predictors and their interaction on a continuous outcome. Example: does salary differ by gender AND grade, and is there an interaction?</p>
+    <div class="code-block">
+      <div class="lang-tabs">
+        <button class="lang-tab stata-tab active" onclick="switchTab(this,'anova2-stata','anova2-py')">STATA</button>
+        <button class="lang-tab py-tab" onclick="switchTab(this,'anova2-py','anova2-stata')">Python</button>
+      </div>
+      <div id="anova2-stata" class="code-panel active"><pre><span class="cm">* Two-way ANOVA with interaction</span>
+<span class="kw">anova</span> <span class="var">salary gender##grade_band</span>
+
+<span class="cm">* Check cell means</span>
+<span class="kw">tabulate</span> <span class="var">gender grade_band</span>, summarize(<span class="var">salary</span>) means
+
+<span class="cm">* Interaction plot</span>
+<span class="kw">margins</span> <span class="var">gender</span>#<span class="var">grade_band</span>
+<span class="kw">marginsplot</span>, title(<span class="str">"Interaction: Gender × Grade"</span>)</pre></div>
+      <div id="anova2-py" class="code-panel"><pre><span class="kw">from</span> <span class="var">statsmodels.formula.api</span> <span class="kw">import</span> ols
+<span class="kw">import</span> <span class="var">statsmodels.api</span> <span class="kw">as</span> sm
+
+<span class="cm"># Two-way ANOVA with interaction</span>
+model = ols(<span class="str">'salary ~ C(gender) + C(grade_band) + C(gender):C(grade_band)'</span>,
+            data=df).fit()
+anova_table = sm.stats.anova_lm(model, typ=<span class="num">2</span>)
+<span class="kw">print</span>(anova_table)
+
+<span class="cm"># Interaction plot using seaborn</span>
+import seaborn <span class="kw">as</span> sns
+means = df.groupby([<span class="str">'gender'</span>, <span class="str">'grade_band'</span>])[<span class="str">'salary'</span>].mean().reset_index()
+sns.lineplot(data=means, x=<span class="str">'grade_band'</span>, y=<span class="str">'salary'</span>,
+             hue=<span class="str">'gender'</span>, marker=<span class="str">'o'</span>)
+plt.title(<span class="str">'Interaction: Gender × Grade Band'</span>)
+plt.show()</pre></div>
+    </div>
+    <div class="interp-box">
+      <strong>How to interpret</strong>
+      Three effects to test: main effect of factor A, main effect of factor B, and A×B interaction. A significant interaction means the effect of one factor depends on the level of the other. Always plot the interaction — stats alone can be misleading.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📏 ANCOVA (Analysis of Covariance)</div>
+    <p class="card-desc">Compares group means while controlling for a continuous covariate. HR example: compare post-training performance across teams, controlling for pre-training baseline.</p>
+    <div class="code-block">
+      <div class="lang-tabs">
+        <button class="lang-tab stata-tab active" onclick="switchTab(this,'ancova-stata','ancova-py')">STATA</button>
+        <button class="lang-tab py-tab" onclick="switchTab(this,'ancova-py','ancova-stata')">Python</button>
+      </div>
+      <div id="ancova-stata" class="code-panel active"><pre><span class="cm">* ANCOVA: compare groups controlling for covariate</span>
+<span class="kw">ancova</span> <span class="var">perf_post treatment_group</span>, <span class="fn">covariate</span>(<span class="var">perf_pre</span>)
+
+<span class="cm">* Alternative using regress</span>
+<span class="kw">regress</span> <span class="var">perf_post i.treatment_group perf_pre</span>
+
+<span class="cm">* Adjusted means</span>
+<span class="kw">margins</span> <span class="var">treatment_group</span>, at(<span class="var">perf_pre</span> = (<span class="fn">mean</span>))</pre></div>
+      <div id="ancova-py" class="code-panel"><pre><span class="kw">from</span> <span class="var">statsmodels.formula.api</span> <span class="kw">import</span> ols
+<span class="kw">import</span> <span class="var">statsmodels.api</span> <span class="kw">as</span> sm
+
+<span class="cm"># ANCOVA model</span>
+model = ols(<span class="str">'perf_post ~ C(treatment_group) + perf_pre'</span>,
+            data=df).fit()
+anova_table = sm.stats.anova_lm(model, typ=<span class="num">2</span>)
+<span class="kw">print</span>(anova_table)
+<span class="kw">print</span>(model.summary())
+
+<span class="cm"># Adjusted means at covariate mean</span>
+from statsmodels.stats.contrast <span class="kw">import</span> ContrastResults
+<span class="cm"># Use margins/predictions at mean of covariate</span>
+covariate_mean = df[<span class="str">'perf_pre'</span>].mean()
+<span class="kw">for</span> grp <span class="kw">in</span> df[<span class="str">'treatment_group'</span>].unique():
+    pred = model.predict({<span class="str">'treatment_group'</span>: grp,
+                          <span class="str">'perf_pre'</span>: covariate_mean})
+    <span class="kw">print</span>(f<span class="str">"Adj mean ({grp}): {pred.mean():.2f}"</span>)</pre></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔢 Point-Biserial Correlation</div>
+    <p class="card-desc">Correlation between a binary variable (0/1) and a continuous variable. Example: relationship between turnover (yes/no) and engagement score.</p>
+    <div class="code-block">
+      <div class="lang-tabs">
+        <button class="lang-tab stata-tab active" onclick="switchTab(this,'pb-stata','pb-py')">STATA</button>
+        <button class="lang-tab py-tab" onclick="switchTab(this,'pb-py','pb-stata')">Python</button>
+      </div>
+      <div id="pb-stata" class="code-panel active"><pre><span class="cm">* Point-biserial = standard Pearson with binary var</span>
+<span class="kw">correlate</span> <span class="var">turnover engagement_score</span>
+<span class="kw">pwcorr</span> <span class="var">turnover engagement_score</span>, sig
+
+<span class="cm">* Or use biserial for naturally continuous var</span>
+<span class="kw">biserial</span> <span class="var">engagement_score turnover</span></pre></div>
+      <div id="pb-py" class="code-panel"><pre><span class="kw">from</span> <span class="var">scipy.stats</span> <span class="kw">import</span> pointbiserialr
+
+rpb, p = pointbiserialr(df[<span class="str">'turnover'</span>], df[<span class="str">'engagement'</span>])
+<span class="kw">print</span>(f<span class="str">"r_pb = {rpb:.3f}, p = {p:.4f}"</span>)
+
+<span class="cm"># Visualise with violin plot</span>
+sns.violinplot(data=df, x=<span class="str">'turnover'</span>, y=<span class="str">'engagement'</span>,
+               palette=[<span class="str">'#4ECDC4'</span>, <span class="str">'#FF6B6B'</span>])
+plt.xticks([<span class="num">0</span>, <span class="num">1</span>], [<span class="str">'Stayed'</span>, <span class="str">'Left'</span>])
+plt.title(<span class="str">'Engagement by Turnover'</span>)</pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ REGRESSION ══ -->
+<section id="regression" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(124,106,247,0.1)">📉</div>
+    <div>
+      <h2>Regression Analysis</h2>
+      <p>OLS multiple regression, logistic regression, and key diagnostics — residual plots, VIF, model fit.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📐 OLS Multiple Regression</div>
+    <p class="card-desc">Predict a continuous outcome from multiple predictors. HR example: predict salary from age, tenure, grade, gender, and performance rating.</p>
+    <div class="code-block">
+      <div class="lang-tabs">
+        <button class="lang-tab stata-tab active" onclick="switchTab(this,'ols-stata','ols-py')">STATA</button>
+        <button class="lang-tab py-tab" onclick="switchTab(this,'ols-py','ols-stata')">Python</button>
+      </div>
+      <div id="ols-stata" class="code-panel active"><pre><span class="cm">* Multiple regression</span>
+<span class="kw">regress</span> <span class="var">salary age tenure i.grade_band i.gender performance</span>
+
+<span class="cm">* Standardised beta coefficients</span>
+<span class="kw">regress</span> <span class="var">salary age tenure i.grade_band performance</span>, beta
+
+<span class="cm">* Residual diagnostics</span>
+<span class="kw">rvfplot</span>, yline(<span class="num">0</span>)          <span class="cm">// Residuals vs Fitted</span>
+<span class="kw">estat hettest</span>                <span class="cm">// Breusch-Pagan heteroskedasticity</span>
+<span class="kw">estat vif</span>                    <span class="cm">// Variance Inflation Factors</span>
+<span class="kw">predict resid</span>, residuals
+<span class="kw">qnorm resid</span>                  <span class="cm">// Q-Q plot of residuals</span>
+
+<span class="cm">* Hierarchical regression (blockwise entry)</span>
+<span class="kw">regress</span> <span class="var">salary age tenure</span>           <span class="cm">// Block 1</span>
+<span class="kw">estimates store</span> m1
+<span class="kw">regress</span> <span class="var">salary age tenure performance</span>  <span class="cm">// Block 2</span>
+<span class="kw">estimates store</span> m2
+<span class="kw">lrtest</span> m1 m2                          <span class="cm">// LR test of model improvement</span></pre></div>
+      <div id="ols-py" class="code-panel"><pre><span class="kw">import</span> <span class="var">statsmodels.formula.api</span> <span class="kw">as</span> smf
+<span class="kw">import</span> <span class="var">statsmodels.api</span> <span class="kw">as</span> sm
+<span class="kw">from</span> <span class="var">statsmodels.stats.outliers_influence</span> <span class="kw">import</span> variance_inflation_factor
+<span class="kw">import</span> <span class="var">matplotlib.pyplot</span> <span class="kw">as</span> plt
+
+<span class="cm"># Fit OLS model</span>
+model = smf.ols(
+    <span class="str">'salary ~ age + tenure + C(grade_band) + C(gender) + performance'</span>,
+    data=df).fit()
+<span class="kw">print</span>(model.summary())
+
+<span class="cm"># VIF (multicollinearity check)</span>
+X = sm.add_constant(df[[<span class="str">'age'</span>, <span class="str">'tenure'</span>, <span class="str">'performance'</span>]].dropna())
+vif = pd.DataFrame({
+    <span class="str">'feature'</span>: X.columns,
+    <span class="str">'VIF'</span>: [variance_inflation_factor(X.values, i) <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(X.shape[<span class="num">1</span>])]
+})
+<span class="kw">print</span>(vif)
+
+<span class="cm"># Residual diagnostic plots</span>
+fig, axes = plt.subplots(<span class="num">1</span>, <span class="num">3</span>, figsize=(<span class="num">14</span>, <span class="num">4</span>))
+
+fitted = model.fittedvalues
+resid  = model.resid
+
+<span class="cm"># 1) Residuals vs Fitted</span>
+axes[<span class="num">0</span>].scatter(fitted, resid, alpha=<span class="num">0.4</span>)
+axes[<span class="num">0</span>].axhline(<span class="num">0</span>, c=<span class="str">'red'</span>)
+axes[<span class="num">0</span>].set(title=<span class="str">'Residuals vs Fitted'</span>, xlabel=<span class="str">'Fitted'</span>, ylabel=<span class="str">'Residual'</span>)
+
+<span class="cm"># 2) Q-Q of residuals</span>
+sm.qqplot(resid, line=<span class="str">'s'</span>, ax=axes[<span class="num">1</span>], alpha=<span class="num">0.5</span>)
+axes[<span class="num">1</span>].set_title(<span class="str">'Q-Q: Residuals'</span>)
+
+<span class="cm"># 3) Scale-Location</span>
+axes[<span class="num">2</span>].scatter(fitted, np.sqrt(np.abs(resid)), alpha=<span class="num">0.4</span>)
+axes[<span class="num">2</span>].set(title=<span class="str">'Scale-Location'</span>, xlabel=<span class="str">'Fitted'</span>, ylabel=<span class="str">'√|Residuals|'</span>)
+plt.tight_layout()</pre></div>
+    </div>
+    <div class="interp-box">
+      <strong>How to interpret</strong>
+      R² = proportion of variance explained. Coefficients = change in outcome per 1-unit increase in predictor, holding others constant. Check: residuals vs fitted (random scatter = good), Q-Q of residuals (points on diagonal = good), VIF &lt; 5 (no multicollinearity). Report: b, SE, β (standardised), t, p, 95% CI.
+    </div>
+    <div class="assume-box">
+      <strong>OLS Assumptions (LINE)</strong>
+      Linearity — relationship is linear. Independence — observations not clustered. Normality — residuals approximately normal. Equal variance (homoscedasticity) — spread of residuals constant across fitted values.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎯 Logistic Regression</div>
+    <p class="card-desc">Predict a binary outcome (0/1). HR examples: predict voluntary turnover, predict promotion success, model flight risk.</p>
+    <div class="code-block">
+      <div class="lang-tabs">
+        <button class="lang-tab stata-tab active" onclick="switchTab(this,'logit-stata','logit-py')">STATA</button>
+        <button class="lang-tab py-tab" onclick="switchTab(this,'logit-py','logit-stata')">Python</button>
+      </div>
+      <div id="logit-stata" class="code-panel active"><pre><span class="cm">* Logistic regression (log-odds output)</span>
+<span class="kw">logit</span> <span class="var">turnover age tenure engagement i.gender i.department</span>
+
+<span class="cm">* Odds ratios (exponentiated coefficients)</span>
+<span class="kw">logit</span> <span class="var">turnover age tenure engagement</span>, or
+
+<span class="cm">* Average marginal effects (probabilities)</span>
+<span class="kw">margins</span>, dydx(*)
+
+<span class="cm">* Predicted probabilities</span>
+<span class="kw">predict</span> <span class="var">p_turnover</span>, pr
+
+<span class="cm">* Pseudo R-squared</span>
+<span class="kw">fitstat</span>
+
+<span class="cm">* Classification table & ROC curve</span>
+<span class="kw">estat</span> classification
+<span class="kw">lroc</span></pre></div>
+      <div id="logit-py" class="code-panel"><pre><span class="kw">import</span> <span class="var">statsmodels.formula.api</span> <span class="kw">as</span> smf
+<span class="kw">from</span> <span class="var">sklearn.metrics</span> <span class="kw">import</span> roc_auc_score, roc_curve, ConfusionMatrixDisplay
+<span class="kw">import</span> <span class="var">numpy</span> <span class="kw">as</span> np
+
+<span class="cm"># Fit logistic regression</span>
+model = smf.logit(
+    <span class="str">'turnover ~ age + tenure + engagement + C(gender) + C(department)'</span>,
+    data=df).fit()
+<span class="kw">print</span>(model.summary())
+
+<span class="cm"># Odds ratios with CI</span>
+odds_ratios = pd.DataFrame({
+    <span class="str">'OR'</span>: np.exp(model.params),
+    <span class="str">'CI_lower'</span>: np.exp(model.conf_int()[<span class="num">0</span>]),
+    <span class="str">'CI_upper'</span>: np.exp(model.conf_int()[<span class="num">1</span>]),
+    <span class="str">'p'</span>: model.pvalues
+})
+<span class="kw">print</span>(odds_ratios)
+
+<span class="cm"># Predicted probabilities and ROC</span>
+df[<span class="str">'p_turnover'</span>] = model.predict()
+auc = roc_auc_score(df[<span class="str">'turnover'</span>], df[<span class="str">'p_turnover'</span>])
+<span class="kw">print</span>(f<span class="str">"AUC = {auc:.3f}"</span>)
+
+<span class="cm"># Plot ROC curve</span>
+fpr, tpr, _ = roc_curve(df[<span class="str">'turnover'</span>], df[<span class="str">'p_turnover'</span>])
+plt.plot(fpr, tpr, label=f<span class="str">'AUC = {auc:.2f}'</span>)
+plt.plot([<span class="num">0</span>,<span class="num">1</span>],[<span class="num">0</span>,<span class="num">1</span>],<span class="str">'k--'</span>)
+plt.xlabel(<span class="str">'False Positive Rate'</span>); plt.ylabel(<span class="str">'True Positive Rate'</span>)
+plt.title(<span class="str">'ROC Curve — Turnover Model'</span>)
+plt.legend(); plt.show()</pre></div>
+    </div>
+    <div class="interp-box">
+      <strong>How to interpret</strong>
+      Coefficients are in log-odds — exponentiate for odds ratios (OR). OR &gt; 1 = increased odds of outcome. OR &lt; 1 = decreased odds. Average Marginal Effects give % change in probability per unit increase (more interpretable for presentations). Nagelkerke R² for model fit. AUC &gt; 0.7 = acceptable predictive accuracy.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ VISUALISATION ══ -->
+<section id="visualisation" class="section">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(247,106,138,0.1)">🎨</div>
+    <div>
+      <h2>Visualisation Gallery</h2>
+      <p>Code templates for bar charts, pie charts, people analytics worplots, lollipop charts, and more — in both Stata and Python.</p>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">📊 Grouped Bar Chart</div>
+      <p class="card-desc">Compare categorical groups side by side. Essential for showing headcount, promotions, or survey results by department.</p>
+      <div class="code-block">
+        <div class="lang-tabs">
+          <button class="lang-tab stata-tab active" onclick="switchTab(this,'bar-stata','bar-py')">STATA</button>
+          <button class="lang-tab py-tab" onclick="switchTab(this,'bar-py','bar-stata')">Python</button>
+        </div>
+        <div id="bar-stata" class="code-panel active"><pre><span class="cm">* Grouped bar chart</span>
+<span class="kw">graph bar</span> (mean) <span class="var">engagement</span>, ///
+    <span class="kw">over</span>(<span class="var">gender</span>) <span class="kw">over</span>(<span class="var">department</span>) ///
+    bargap(<span class="num">20</span>) outergap(<span class="num">80</span>) ///
+    title(<span class="str">"Mean Engagement by Dept & Gender"</span>) ///
+    blabel(bar, format(%4.1f))
+
+<span class="cm">* Stacked bar (proportions)</span>
+<span class="kw">graph bar</span> (percent), <span class="kw">over</span>(<span class="var">promoted</span>) ///
+    <span class="kw">by</span>(<span class="var">department</span>) stack</pre></div>
+        <div id="bar-py" class="code-panel"><pre>means = df.groupby(
+    [<span class="str">'department'</span>, <span class="str">'gender'</span>])[<span class="str">'engagement'</span>].mean().reset_index()
+
+g = sns.catplot(data=means, kind=<span class="str">'bar'</span>,
+                x=<span class="str">'department'</span>, y=<span class="str">'engagement'</span>,
+                hue=<span class="str">'gender'</span>, height=<span class="num">5</span>, aspect=<span class="num">1.6</span>,
+                palette=<span class="str">'Set2'</span>)
+g.set_xticklabels(rotation=<span class="num">30</span>, ha=<span class="str">'right'</span>)
+g.set(title=<span class="str">'Mean Engagement by Department & Gender'</span>)
+plt.tight_layout()</pre></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🥧 Pie & Donut Chart</div>
+      <p class="card-desc">Show composition — workforce split by grade, contract type, or diversity category. Use sparingly — bar charts are usually clearer for comparisons.</p>
+      <div class="code-block">
+        <div class="lang-tabs">
+          <button class="lang-tab stata-tab active" onclick="switchTab(this,'pie-stata','pie-py')">STATA</button>
+          <button class="lang-tab py-tab" onclick="switchTab(this,'pie-py','pie-stata')">Python</button>
+        </div>
+        <div id="pie-stata" class="code-panel active"><pre><span class="cm">* Pie chart</span>
+<span class="kw">graph pie</span>, <span class="kw">over</span>(<span class="var">grade_band</span>) ///
+    plabel(_all percent, size(small)) ///
+    title(<span class="str">"Workforce by Grade Band"</span>) ///
+    legend(rows(<span class="num">2</span>))</pre></div>
+        <div id="pie-py" class="code-panel"><pre>counts = df[<span class="str">'grade_band'</span>].value_counts()
+
+<span class="cm"># Donut chart (more modern than pie)</span>
+fig, ax = plt.subplots(figsize=(<span class="num">6</span>, <span class="num">6</span>))
+wedges, texts, autotexts = ax.pie(
+    counts.values, labels=counts.index,
+    autopct=<span class="str">'%1.1f%%'</span>, startangle=<span class="num">90</span>,
+    wedgeprops=<span class="kw">dict</span>(width=<span class="num">0.5</span>),  <span class="cm"># 0.5 width = donut</span>
+    colors=sns.color_palette(<span class="str">'Set2'</span>)
+)
+ax.set_title(<span class="str">'Workforce by Grade Band'</span>)
+plt.tight_layout()</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🌍 Workforce Map (Choropleth)</div>
+    <p class="card-desc">Visualise headcount, pay gaps, or engagement scores by country or region — ideal for multinational HR reporting.</p>
+    <div class="code-block">
+      <div class="lang-tabs">
+        <button class="lang-tab stata-tab active" onclick="switchTab(this,'map-stata','map-py')">STATA</button>
+        <button class="lang-tab py-tab" onclick="switchTab(this,'map-py','map-stata')">Python</button>
+      </div>
+      <div id="map-stata" class="code-panel active"><pre><span class="cm">* Install spmap if needed: ssc install spmap</span>
+<span class="cm">* Merge your data with shapefile</span>
+<span class="kw">merge</span> m:<span class="num">1</span> <span class="var">iso_code</span> <span class="kw">using</span> <span class="str">"world_coords.dta"</span>
+
+<span class="kw">spmap</span> <span class="var">headcount</span> <span class="kw">using</span> <span class="str">"world_shape.dta"</span>, ///
+    id(<span class="var">_ID</span>) fcolor(Blues2) ///
+    title(<span class="str">"Global Headcount"</span>) ///
+    legend(pos(<span class="num">7</span>) size(*<span class="num">0.75</span>))</pre></div>
+      <div id="map-py" class="code-panel"><pre><span class="kw">import</span> <span class="var">plotly.express</span> <span class="kw">as</span> px
+
+<span class="cm"># Aggregate headcount by country</span>
+by_country = df.groupby(<span class="str">'country_iso'</span>).agg(
+    headcount=(<span class="str">'employee_id'</span>, <span class="str">'count'</span>),
+    avg_engagement=(<span class="str">'engagement'</span>, <span class="str">'mean'</span>)
+).reset_index()
+
+<span class="cm"># Choropleth map</span>
+fig = px.choropleth(
+    by_country,
+    locations=<span class="str">'country_iso'</span>,
+    color=<span class="str">'headcount'</span>,
+    hover_data=[<span class="str">'avg_engagement'</span>],
+    color_continuous_scale=<span class="str">'Blues'</span>,
+    title=<span class="str">'Global Headcount'</span>
+)
+fig.update_layout(margin=<span class="kw">dict</span>(l=<span class="num">0</span>, r=<span class="num">0</span>, t=<span class="num">40</span>, b=<span class="num">0</span>))
+fig.show()
+
+<span class="cm"># UK regional map (using geopandas)</span>
+<span class="kw">import</span> <span class="var">geopandas</span> <span class="kw">as</span> gpd
+uk = gpd.read_file(gpd.datasets.get_path(<span class="str">'naturalearth_lowres'</span>))
+uk_data = uk.merge(by_country, left_on=<span class="str">'iso_a3'</span>, right_on=<span class="str">'country_iso'</span>)
+uk_data.plot(column=<span class="str">'headcount'</span>, cmap=<span class="str">'YlOrRd'</span>, legend=<span class="kw">True</span>)</pre></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">🍃 Lollipop Chart</div>
+      <p class="card-desc">A cleaner alternative to bar charts for ranked comparisons — great for showing department engagement scores or headcount rankings.</p>
+      <div class="code-block">
+        <div class="lang-tabs">
+          <button class="lang-tab stata-tab active" onclick="switchTab(this,'lol-stata','lol-py')">STATA</button>
+          <button class="lang-tab py-tab" onclick="switchTab(this,'lol-py','lol-stata')">Python</button>
+        </div>
+        <div id="lol-stata" class="code-panel active"><pre><span class="cm">* Lollipop chart using twoway</span>
+<span class="kw">preserve</span>
+<span class="kw">collapse</span> (mean) <span class="var">engagement</span>, <span class="kw">by</span>(<span class="var">department</span>)
+<span class="kw">sort</span> <span class="var">engagement</span>
+<span class="kw">gen</span> <span class="var">rank</span> = _n
+<span class="kw">twoway</span> (rspike engagement <span class="num">0</span> rank, lcolor(gray)) ///
+       (scatter engagement rank, mcolor(navy) msize(large)) ///
+    , title(<span class="str">"Engagement by Dept"</span>)
+<span class="kw">restore</span></pre></div>
+        <div id="lol-py" class="code-panel"><pre>means = df.groupby(<span class="str">'department'</span>)[<span class="str">'engagement'</span>]\
+         .mean().sort_values()
+
+fig, ax = plt.subplots(figsize=(<span class="num">7</span>, <span class="num">5</span>))
+ax.hlines(means.index, <span class="num">0</span>, means.values,
+          color=<span class="str">'#ccc'</span>, linewidth=<span class="num">2</span>)
+ax.scatter(means.values, means.index,
+           s=<span class="num">120</span>, color=<span class="str">'#4C72B0'</span>, zorder=<span class="num">5</span>)
+ax.set_xlabel(<span class="str">'Mean Engagement Score'</span>)
+ax.set_title(<span class="str">'Engagement by Department'</span>)
+ax.axvline(means.mean(), ls=<span class="str">'--'</span>, c=<span class="str">'orange'</span>,
+           label=<span class="str">'Company Average'</span>)
+ax.legend()
+plt.tight_layout()</pre></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎻 Violin + Boxplot</div>
+      <p class="card-desc">Shows full distribution shape plus summary statistics. Better than a plain boxplot for understanding salary distribution within groups.</p>
+      <div class="code-block">
+        <div class="lang-tabs">
+          <button class="lang-tab stata-tab active" onclick="switchTab(this,'vln-stata','vln-py')">STATA</button>
+          <button class="lang-tab py-tab" onclick="switchTab(this,'vln-py','vln-stata')">Python</button>
+        </div>
+        <div id="vln-stata" class="code-panel active"><pre><span class="cm">* vioplot package: ssc install vioplot</span>
+<span class="kw">vioplot</span> <span class="var">salary</span>, <span class="kw">over</span>(<span class="var">department</span>) ///
+    title(<span class="str">"Salary Distribution by Dept"</span>)
+
+<span class="cm">* Standard boxplot as alternative</span>
+<span class="kw">graph box</span> <span class="var">salary</span>, <span class="kw">over</span>(<span class="var">department</span>) ///
+    nooutside marker(<span class="num">1</span>, msize(tiny))</pre></div>
+        <div id="vln-py" class="code-panel"><pre>fig, ax = plt.subplots(figsize=(<span class="num">10</span>, <span class="num">5</span>))
+
+<span class="cm"># Violin with inner boxplot</span>
+sns.violinplot(data=df, x=<span class="str">'department'</span>, y=<span class="str">'salary'</span>,
+               inner=<span class="str">'box'</span>, palette=<span class="str">'husl'</span>, ax=ax)
+
+<span class="cm"># Overlay individual data points (jitter)</span>
+sns.stripplot(data=df, x=<span class="str">'department'</span>, y=<span class="str">'salary'</span>,
+              color=<span class="str">'black'</span>, alpha=<span class="num">0.15</span>, size=<span class="num">2</span>, ax=ax)
+
+ax.set_xticklabels(ax.get_xticklabels(), rotation=<span class="num">30</span>)
+ax.set_title(<span class="str">'Salary Distribution by Department'</span>)
+plt.tight_layout()</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📌 Scatterplot Matrix (SPLOM) & Pair Plots</div>
+    <p class="card-desc">Explore all pairwise relationships in your dataset at once — useful for initial EDA before building regression models.</p>
+    <div class="code-block">
+      <div class="lang-tabs">
+        <button class="lang-tab stata-tab active" onclick="switchTab(this,'splom-stata','splom-py')">STATA</button>
+        <button class="lang-tab py-tab" onclick="switchTab(this,'splom-py','splom-stata')">Python</button>
+      </div>
+      <div id="splom-stata" class="code-panel active"><pre><span class="cm">* Scatterplot matrix</span>
+<span class="kw">graph matrix</span> <span class="var">salary age tenure engagement performance</span>, ///
+    half msize(tiny) mcolor(navy%30) ///
+    title(<span class="str">"Scatterplot Matrix"</span>)</pre></div>
+      <div id="splom-py" class="code-panel"><pre>cols = [<span class="str">'salary'</span>, <span class="str">'age'</span>, <span class="str">'tenure'</span>, <span class="str">'engagement'</span>, <span class="str">'performance'</span>]
+
+<span class="cm"># Seaborn pairplot with histograms on diagonal</span>
+g = sns.pairplot(df[cols + [<span class="str">'gender'</span>]],
+                 hue=<span class="str">'gender'</span>, diag_kind=<span class="str">'kde'</span>,
+                 plot_kws=<span class="kw">dict</span>(alpha=<span class="num">0.4</span>, s=<span class="num">15</span>),
+                 height=<span class="num">2.2</span>)
+g.fig.suptitle(<span class="str">'Pairplot — Key HR Variables'</span>, y=<span class="num">1.01</span>)
+
+<span class="cm"># Plotly interactive SPLOM</span>
+<span class="kw">import</span> <span class="var">plotly.express</span> <span class="kw">as</span> px
+fig = px.scatter_matrix(df, dimensions=cols,
+                        color=<span class="str">'gender'</span>, opacity=<span class="num">0.5</span>)
+fig.show()</pre></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📉 Coefficient Plot (Forest Plot)</div>
+    <p class="card-desc">Visualise regression coefficients with confidence intervals — clearer than tables for presenting model results to non-statistical audiences.</p>
+    <div class="code-block">
+      <div class="lang-tabs">
+        <button class="lang-tab stata-tab active" onclick="switchTab(this,'coef-stata','coef-py')">STATA</button>
+        <button class="lang-tab py-tab" onclick="switchTab(this,'coef-py','coef-stata')">Python</button>
+      </div>
+      <div id="coef-stata" class="code-panel active"><pre><span class="cm">* Install coefplot: ssc install coefplot</span>
+<span class="kw">regress</span> <span class="var">salary age tenure performance i.grade_band</span>
+<span class="kw">coefplot</span>, drop(_cons) xline(<span class="num">0</span>) ///
+    title(<span class="str">"Salary Regression Coefficients"</span>) ///
+    xlabel(, labsize(small))</pre></div>
+      <div id="coef-py" class="code-panel"><pre><span class="cm"># After fitting model</span>
+coefs = model.params.drop(<span class="str">'Intercept'</span>)
+cis   = model.conf_int().drop(<span class="str">'Intercept'</span>)
+
+fig, ax = plt.subplots(figsize=(<span class="num">7</span>, <span class="num">5</span>))
+colors = [<span class="str">'#e74c3c'</span> <span class="kw">if</span> p < <span class="num">0.05</span> <span class="kw">else</span> <span class="str">'#95a5a6'</span>
+          <span class="kw">for</span> p <span class="kw">in</span> model.pvalues.drop(<span class="str">'Intercept'</span>)]
+
+ax.errorbar(coefs.values, coefs.index,
+            xerr=[coefs - cis[<span class="num">0</span>], cis[<span class="num">1</span>] - coefs],
+            fmt=<span class="str">'o'</span>, capsize=<span class="num">4</span>, color=colors, ecolor=<span class="str">'#aaa'</span>)
+ax.axvline(<span class="num">0</span>, color=<span class="str">'black'</span>, lw=<span class="num">0.8</span>, ls=<span class="str">'--'</span>)
+ax.set_title(<span class="str">'Coefficient Plot (red = p<0.05)'</span>)
+ax.set_xlabel(<span class="str">'Coefficient'</span>)
+plt.tight_layout()</pre></div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /main -->
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function switchTab(btn, showId, hideId) {
+  const block = btn.closest('.code-block');
+  block.querySelectorAll('.lang-tab').forEach(t => t.classList.remove('active'));
+  block.querySelectorAll('.code-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  block.querySelector('#' + showId).classList.add('active');
+}
+</script>
+</body>
+</html>
